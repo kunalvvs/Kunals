@@ -1130,6 +1130,67 @@ form .button-area{
 .button-area button:hover i{
   left: 8px;
 }
+.button-area button:disabled{
+  cursor: not-allowed;
+  opacity: .85;
+}
+.button-area button:disabled:hover{
+  background: #2506ad;
+}
+.button-area button i.fa-spin{
+  top: 0;
+  left: 0;
+}
+
+/* contact form popup */
+.form-toast{
+  position: fixed;
+  left: 50%;
+  bottom: 3rem;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  width: max-content;
+  max-width: min(48rem, 90vw);
+  padding: 1.4rem 2rem;
+  border-radius: 1rem;
+  background: #fff;
+  border-left: .6rem solid #1858c7;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #0E2431;
+  text-transform: none;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 2rem);
+}
+.form-toast.show{
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+.form-toast span{
+  text-transform: none;
+}
+.form-toast.success{
+  border-left-color: rgb(34, 109, 0);
+}
+.form-toast.success .toast-icon{
+  color: rgb(34, 109, 0);
+}
+.form-toast.error{
+  border-left-color: #E90606;
+}
+.form-toast.error .toast-icon{
+  color: #E90606;
+}
+.form-toast .toast-icon{
+  font-size: 2.2rem;
+}
 /* contact section media queries starts */
 @media (max-width:900px) {
   .contact{

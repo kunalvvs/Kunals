@@ -84,22 +84,40 @@ var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
 // End of Tawk.to Live Chat
 
  // <!-- emailjs to mail contact form data -->
+ var toastTimer;
+ function showToast(type, message) {
+    var $toast = $("#form-toast");
+    clearTimeout(toastTimer);
+    $toast.removeClass("success error show").addClass(type);
+    $toast.find(".toast-text").text(message);
+    $toast.find("i.toast-icon").attr("class", "toast-icon fas " + (type === "success" ? "fa-check-circle" : "fa-exclamation-circle"));
+    // re-add .show on the next frame so the slide-in transition replays on repeat toasts
+    requestAnimationFrame(function () { $toast.addClass("show"); });
+    toastTimer = setTimeout(function () { $toast.removeClass("show"); }, 6000);
+ }
+ $("#form-toast").on("click", function () { $(this).removeClass("show"); });
+
  $("#contact-form").submit(function (event) {
-    //event.preventdefault();
-    
     event.preventDefault();
-    emailjs.init("J_UWmYrlKVvMrXKt0");
-    console.log("form submitted");
-    emailjs.sendForm('service_sniwaxv', 'template_nrfuelf', '#contact-form')
+    var form = this;
+    var $btn = $(form).find('button[type="submit"]');
+    if ($btn.prop("disabled")) return;
+
+    var idleHTML = $btn.html();
+    $btn.prop("disabled", true).addClass("loading").html('Sending <i class="fa fa-spinner fa-spin"></i>');
+    function done() { $btn.prop("disabled", false).removeClass("loading").html(idleHTML); }
+
+    emailjs.sendForm('service_sniwaxv', 'template_nrfuelf', form)
         .then(function (response) {
             console.log('SUCCESS!', response.status, response.text);
-            document.getElementById("contact-form").reset();
-            alert("Form Submitted Successfully");
+            form.reset();
+            done();
+            showToast("success", "Message sent! Thanks for reaching out, I'll reply soon.");
         }, function (error) {
             console.error('EmailJS FAILED', error.status, error.text, error);
-            alert("Form Submission Failed! Try Again\n\n(" + (error.status || '') + " " + (error.text || error.message || error) + ")");
+            done();
+            showToast("error", "Couldn't send your message (" + (error.status || "network error") + "). Please email me at kunalvvs@gmail.com");
         });
-    
 });
 
 
