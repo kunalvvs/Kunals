@@ -9,6 +9,8 @@ $(document).ready(function(){
         $('#menu').removeClass('fa-times');
         $('.navbar').removeClass('nav-toggle');
 
+        $('header').toggleClass('scrolled', window.scrollY>20);
+
         if(window.scrollY>60){
             document.querySelector('#scroll-top').classList.add('active');
         }else{
@@ -42,7 +44,7 @@ document.addEventListener('visibilitychange',
 function(){
     if(document.visibilityState === "visible"){
         document.title = "Portfolio | Kunal";
-        $("#favicon").attr("href","assests/images/favicon1.png");
+        $("#favicon").attr("href","assests/images/logo.svg");
     }
     else {
         document.title = "Come Back To Portfolio";
@@ -115,9 +117,16 @@ const srtop = ScrollReveal({
 
 const skillsData = [
     { name: "ReactJS", icon: "https://img.icons8.com/external-tal-revivo-color-tal-revivo/48/000000/external-react-a-javascript-library-for-building-user-interfaces-logo-color-tal-revivo.png" },
+    { name: "NextJS", icon: "https://cdn.simpleicons.org/nextdotjs/white" },
     { name: "ExpressJS", icon: "https://img.icons8.com/fluency/48/000000/node-js.png" },
     { name: "NodeJS", icon: "https://img.icons8.com/color/48/000000/nodejs.png" },
+    { name: "NestJS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/nestjs/nestjs-plain.svg" },
     { name: "Redux", icon: "https://img.icons8.com/color/48/000000/redux.png" },
+    { name: "Socket.IO", icon: "https://cdn.simpleicons.org/socketdotio/white" },
+    { name: "PostgreSQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/postgresql/postgresql-original.svg" },
+    { name: "Supabase", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/supabase/supabase-original.svg" },
+    { name: "AWS", icon: "https://img.icons8.com/color/48/000000/amazon-web-services.png" },
+    { name: "Docker", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/docker/docker-original.svg" },
     { name: "Firebase", icon: "https://img.icons8.com/color/48/000000/firebase.png" },
     { name: "Android", icon: "https://img.icons8.com/fluency/48/000000/android-os.png" },
     { name: "MaterialUI", icon: "https://img.icons8.com/color/48/000000/material-ui.png" },

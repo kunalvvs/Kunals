@@ -59,26 +59,36 @@ html::-webkit-scrollbar-thumb{
 /* pre loader end */
 
 /* navbar starts */
+/* floating glass navbar */
 header{
   position: fixed;
-  top: 0; left: 0; right: 0;
+  top: 1.6rem; left: 0; right: 0;
+  margin: 0 auto;
+  width: min(112rem, 94%);
   z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.7rem 10%;
-  height: 6.5rem;
-  background-color: #fff;
-  box-shadow: 0 1px 4px rgba(146,161,176,.3);
+  padding: 0 1rem 0 1.2rem;
+  height: 6.2rem;
+  background: rgba(255, 255, 255, .72);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 5rem;
+  box-shadow: 0 8px 30px rgba(16, 24, 64, .12);
+}
+header.scrolled{
+  top: .8rem;
+  background: rgba(255, 255, 255, .9);
+  box-shadow: 0 10px 34px rgba(16, 24, 64, .2);
 }
 .logo-img{
-  height: 1.8rem;
+  height: 4rem;
   width: 4rem;
-  border-radius: 50%;
-  object-fit: cover;
+  border-radius: 1.1rem;
+  object-fit: contain;
   cursor: pointer;
-  border: #002057;
-  border-radius: 5px;
 }
 section{
   min-height: 100vh;
@@ -94,7 +104,10 @@ section{
   color: rgb(115, 3, 167);
 }
 header .logo{
-  font-size: 1.9rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 2rem;
   font-weight: 800;
   text-decoration: none;
   color: #0E2431;
@@ -112,10 +125,13 @@ header .navbar ul{
   align-items: center;
 }
 header .navbar li{
-  margin-left: 2.5rem;
+  margin-left: .4rem;
 }
 header .navbar ul li a{
-  font-size: 1.57rem;
+  display: block;
+  padding: .9rem 1.5rem;
+  border-radius: 3rem;
+  font-size: 1.5rem;
   color: #0E2431;
   font-weight: 600;
   text-decoration: none;
@@ -124,12 +140,18 @@ header .navbar ul li a{
 }
 header .navbar ul li a.active,
 header .navbar ul li a:hover{
-  color: #011aff;
-  border-bottom: .2rem solid #011aff;
-  padding: .5rem 0;
+  color: #fff;
+  background: #1858c7;
 }
 /* navbar ends */
 
+/* tighten the links so all 7 fit between 901px and 1100px */
+@media(min-width:901px) and (max-width:1100px){
+  header .navbar ul li a{
+    padding: .8rem 1rem;
+    font-size: 1.4rem;
+  }
+}
 /* hamburger icon starts*/
 #menu{
   font-size: 3rem;
@@ -137,45 +159,40 @@ header .navbar ul li a:hover{
   color: rgb(24, 2, 63);
   display: none;
 }
-@media(max-width:768px){
+@media(max-width:900px){
   #menu{
       display:block;
-      
+      padding: .6rem 1rem;
   }
+  /* absolute (not fixed): the header's backdrop-filter would anchor a fixed child to the header anyway */
   header .navbar{
-    position: fixed;
-    top: 6.5rem; 
+    position: absolute;
+    top: calc(100% + 1rem);
     right: -120%;
     width: 100%;
-    height: 100%;
     text-align: left;
-    align-items: flex-start;
     background-color: #0e0f31;
+    border-radius: 2.4rem;
+    box-shadow: 0 14px 40px rgba(16, 24, 64, .35);
   }
   header .navbar ul{
     flex-flow: column;
+    align-items: stretch;
     padding: 1rem;
   }
   header .navbar ul li{
-    text-align: center;
     width: 100%;
-    margin: 1rem 0;
-    border-radius: .5rem;
-    width: 26rem;
+    margin: .4rem 0;
   }
   header .navbar ul li a{
-    display: block;
-    padding: 1rem;
+    padding: 1.1rem 1.6rem;
     text-align: left;
     color: #fff;
-    font-size: 2rem;
+    font-size: 1.8rem;
   }
   header .navbar ul li a.active,
   header .navbar ul li a:hover{
-    padding: 1rem;
     color: #fff;
-    border-radius: .5rem;
-    border-bottom: .5rem solid #011aff;
   }
   .fa-times{
     transform: rotate(180deg);
@@ -328,7 +345,8 @@ header .navbar ul li a:hover{
 /* social icons end */
 
 /* hero media queries starts*/
-@media(max-width:768px){
+/* the two hero columns wrap below ~1000px, so centre the image from there */
+@media(max-width:1000px){
   .home .image img{
     margin-left: 0;
     width: 80%;
@@ -488,8 +506,7 @@ header .navbar ul li a:hover{
 }
 .skills .container .row {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  flex-wrap: wrap;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
   gap: 1.8rem;
 }
 .skills .container .bar {
@@ -514,11 +531,18 @@ header .navbar ul li a:hover{
 .skills .container .bar .info i {
   font-size: 4rem;
 }
+.skills .container .bar .info img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
 .skills .container .bar .info span {
   font-size: 2rem;
   font-weight: 500;
   font-family: "Poppins";
   margin-left: 0.5rem;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 /* skills media queries starts*/
 @media screen and (max-width: 900px) and (min-width: 601px) {
@@ -671,13 +695,12 @@ header .navbar ul li a:hover{
   color: rgb(255, 230, 0);
 }
 .work .box-container{
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(30rem, 100%), 1fr));
   gap:1.5rem;
   margin: 2rem;
 }
 .work .box-container .box{
-  flex:1 1 30rem;
   border-radius: .5rem;
   box-shadow: 0 .5rem 1rem rgba(225, 219, 219, 0.895);
   position: relative;
@@ -714,8 +737,21 @@ header .navbar ul li a:hover{
   font-size: 2rem;
   color: white;
 }
-.work .box-container .box:hover .content{
+.work .box-container .box:hover .content,
+.work .box-container .box:focus-within .content{
   top: 0;
+}
+/* touch devices can't hover, so show the details below the image */
+@media (hover: none){
+  .work .box-container .box{
+    height: auto;
+  }
+  .work .box-container .box img{
+    height: 20rem;
+  }
+  .work .box-container .box .content{
+    position: static;
+  }
 }
 .work .desc {
   margin: 1.5rem 2rem;
@@ -749,6 +785,7 @@ header .navbar ul li a:hover{
   background: #310ae0f5;
 }
 .work .viewall{
+  grid-column: 1 / -1;
   display: flex;
   justify-content: center;
 }
@@ -930,7 +967,7 @@ header .navbar ul li a:hover{
   left: 31px;
   }
   .experience .container {
-  width: 75%;
+  width: 100%;
   padding-left: 8rem;
   padding-right: 2rem;
   }
@@ -969,7 +1006,7 @@ header .navbar ul li a:hover{
   width: 100%;
   background: #fff;
   border-radius: 1.5rem;
-  margin: 2rem 5rem;
+  margin: 2rem auto;
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
 }
 .contact .container .content{
