@@ -88,16 +88,16 @@ var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
     //event.preventdefault();
     
     event.preventDefault();
-    emailjs.init("tKcnAF73jMw0tRWFB");
+    emailjs.init("J_UWmYrlKVvMrXKt0");
     console.log("form submitted");
-    emailjs.sendForm('service_sxhkdba', 'template_9fbmhxi', '#contact-form')
+    emailjs.sendForm('service_sniwaxv', 'template_nrfuelf', '#contact-form')
         .then(function (response) {
             console.log('SUCCESS!', response.status, response.text);
             document.getElementById("contact-form").reset();
             alert("Form Submitted Successfully");
         }, function (error) {
-            console.log('FAILED...', error);
-            alert("Form Submission Failed! Try Again");
+            console.error('EmailJS FAILED', error.status, error.text, error);
+            alert("Form Submission Failed! Try Again\n\n(" + (error.status || '') + " " + (error.text || error.message || error) + ")");
         });
     
 });
